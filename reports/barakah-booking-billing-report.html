@@ -91,6 +91,46 @@ ol.flags{margin:0;padding:0;list-style:none;counter-reset:f;display:grid;grid-te
 ol.flags li{padding:14px 0;border-top:1px solid var(--hair)}
 ol.flags b{display:block}
 footer{font-size:14px;color:var(--mute)}
+/* print / PDF: A4 portrait, light colours, no navigation */
+@page{size:A4;margin:14mm 13mm 16mm;
+ @bottom-left{content:"Barakah project report · Draft · as at 17 December 2026";font:8pt "Schibsted Grotesk",sans-serif;color:#5d5850}
+ @bottom-right{content:"Page " counter(page) " of " counter(pages);font:8pt "Schibsted Grotesk",sans-serif;color:#5d5850}}
+@media print{
+ :root,:root[data-theme=dark]{color-scheme:light;--bg:#fff;--panel:#fff}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ html,body{background:#fff}
+ body{font-size:10pt;line-height:1.45}
+ nav.scroll{display:none}
+ .band{padding:0 0 16pt}
+ .alt{background:#fff}
+ h1{font-size:23pt;max-width:none;margin:.4em 0 .35em}
+ h2{font-size:14.5pt;max-width:none;break-after:avoid}
+ h3{font-size:10.5pt;break-after:avoid}
+ p,.lead{max-width:none}.lead{font-size:11pt}
+ .note,.draft,.fig small,.fig span,.row .val,.key em,footer{font-size:8.5pt}
+ .figs{margin-top:12pt}.fig{padding:9pt 10pt 10pt 0}.fig+.fig,.fig.hot{padding-left:10pt}
+ .fig strong{font-size:19pt}
+ .hero{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18pt;margin-top:16pt}
+ .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20pt;margin-top:10pt}
+ .bld{padding:10pt 10pt 0}.ground{margin:5px -10pt 0}
+ .u{height:22px;font-size:8pt}.grid .fl,.grid .hd{font-size:8pt}
+ .key li{padding:6pt 0}.key b{font-size:15pt}
+ .row .lab{font-size:9.5pt}.row .lab small{font-size:8pt}
+ .track{height:15px}.big{height:26px}
+ table{font-size:8.5pt}th{font-size:8.5pt;padding:5pt 6pt}td{padding:5pt 6pt}td .tag{font-size:7.5pt}
+ .row,tr,.fig,.bld,.key li,ol.flags li,.figs{break-inside:avoid}
+ #register,#land,#cash,#notes{break-before:page}
+ .figs{grid-template-columns:repeat(4,minmax(0,1fr))}
+ header+nav+section{break-before:page}
+ section{break-inside:auto}
+ #land .two{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ #months{gap:3px}
+ #months .row{gap:0 10px}
+ #months .track{height:10px}
+ #months .note{font-size:7.5pt;line-height:1.25}
+ ol.flags li{padding:8pt 0}
+ [title]{text-decoration:none}
+}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
